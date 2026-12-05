@@ -1,0 +1,22 @@
+# Maven build output & TestNG reports
+target/
+test-output/
+
+# Logs
+logs/
+*.log
+
+# Eclipse / VS Code / IntelliJ IDE files
+.settings/
+.classpath
+.project
+.vscode/
+.idea/
+*.iml
+
+# Compiled Java classes
+*.class
+
+# OS files
+Thumbs.db
+.DS_Store
