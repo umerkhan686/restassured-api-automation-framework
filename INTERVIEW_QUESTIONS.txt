@@ -1,0 +1,73 @@
+================================================================================
+FINAL 18 API TESTING INTERVIEW QUESTIONS (2–3 YOE | NOIDA / GURGAON)
+================================================================================
+
+BUCKET 1: CORE API & HTTP FUNDAMENTALS (6 Questions)
+--------------------------------------------------------------------------------
+[ ] 1. What is a REST API, and what does Statelessness mean?
+[ ] 2. What is the difference between PUT and PATCH? (Include a real bug scenario.)
+[ ] 3. What does Idempotency mean across HTTP methods (GET, PUT, DELETE vs POST)?
+[ ] 4. What are the key HTTP Status Codes across 2xx, 4xx, and 5xx categories?
+[ ] 5. What is the difference between 401 Unauthorized and 403 Forbidden, what are
+       the 4 main API Auth types (Basic, API Key, Bearer JWT, OAuth 2.0), and
+       what are the 3 parts of a JWT + how do you handle token expiry?
+[ ] 6. What is the difference between Path Parameters vs Query Parameters, and
+       Content-Type vs Accept headers?
+
+
+BUCKET 2: RESTASSURED FRAMEWORK & IMPLEMENTATION (6 Questions)
+--------------------------------------------------------------------------------
+[ ] 7. Explain your End-to-End API Automation Framework (Tech stack, SOM folder
+       structure, @DataProvider negative testing, reporting, and running
+       suite.xml via mvn test in GitHub Actions CI/CD).
+[x] 8. How does the Service Object Model (BaseService, AuthService,
+       UserProfileManagementService) prevent code duplication?
+    Ans: We use the Service Object Model to separate test logic from API setup.
+         BaseService holds the base URI and common HTTP methods like
+         postRequest(), while AuthService and UserProfileManagementService
+         extend BaseService to handle their own endpoints—so if anything
+         changes, we update it in one place.
+[ ] 9. How do you handle Serialization and Deserialization in RestAssured (POJOs +
+       Jackson Databind vs raw JSON/HashMap), and why use the Builder Pattern?
+[ ] 10. How do you implement API Chaining (extracting dynamic JWT tokens/IDs via
+        response.as(LoginResponse.class) and passing them to getProfile/updateProfile)?
+[ ] 11. How do you log API requests and responses cleanly without cluttering every
+        test (LoggingFilter implementing Filter + Log4j2 in a static block)?
+[ ] 12. What happens if RequestSpecification is declared static during parallel
+        execution (parallel="methods"), and how do you fix it
+        (ThreadLocal<RequestSpecification> / instance variables)?
+
+
+BUCKET 3: REAL-WORLD DEBUGGING & SCENARIOS (6 Questions)
+--------------------------------------------------------------------------------
+[ ] 13. An API returns 200 OK, but the UI shows blank or incorrect data — how do
+        you debug it?
+[ ] 14. Your automated API test suddenly starts failing with 401 Unauthorized or
+        415 Unsupported Media Type — what do you check?
+[ ] 15. How do you validate a large, dynamic nested JSON array (JsonPath / GPath)
+        and assert response time SLAs?
+[ ] 16. Why is JSON Schema Validation important even when you already assert
+        specific JSON fields?
+[ ] 17. How do you test an API when a dependent third-party service (e.g., Payment
+        Gateway) is down in QA (Mocking / WireMock)?
+[ ] 18. How do you verify backend database integrity after executing a POST or PUT
+        API request (JDBC / SQL SELECT validation)?
+
+
+================================================================================
+3 PRACTICAL INTERVIEW DELIVERY RULES
+================================================================================
+1. Bucket 1 (Qs 1–6) — Max 30–45 Seconds:
+   Give a crisp 1–2 line definition + 1 real example (e.g., PUT vs PATCH profile
+   update bug). Save your time and energy for Bucket 2 and Bucket 3.
+
+2. Bucket 2 (Qs 7–12) — Always Use Your Exact Class & Method Names:
+   Instead of generic "we use POJOs and filters", say: "In our framework,
+   AuthService extends BaseService, we deserialize using
+   response.as(LoginResponse.class), and we register LoggingFilter in a static
+   block." This proves you built the framework yourself.
+
+3. Bucket 3 (Qs 13–18) — Always Follow the 4-Step Debugging Flow:
+   (1) Check Logs / DevTools -> (2) Isolate Root Cause (FE vs BE / Auth vs
+   Payload) -> (3) Exact Technical Fix -> (4) Prevention (Schema / Assertion /
+   Mock).

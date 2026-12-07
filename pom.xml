@@ -1,8 +1,10 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>APITestingFramework</groupId>
-  <artifactId>APITestingFramework</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>APITestingFramework</groupId>
+	<artifactId>APITestingFramework</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
 
 	<dependencies>
 		<!-- 1. RestAssured (API Automation Core) -->
@@ -20,6 +22,22 @@
 			<version>7.10.2</version>
 			<scope>test</scope>
 		</dependency>
+
+		<!-- 1. Jackson Databind (ObjectMapper, POJO Serialization &
+		Deserialization) -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>2.17.2</version>
+		</dependency>
+
+		<!-- 2. Jackson Core (Streaming Parser & Generator) -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-core</artifactId>
+			<version>2.17.2</version>
+		</dependency>
+
 	</dependencies>
-  
+
 </project>
