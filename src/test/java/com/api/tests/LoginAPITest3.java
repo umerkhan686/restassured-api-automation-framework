@@ -12,7 +12,7 @@ import io.restassured.response.Response;
 
 public class LoginAPITest3 {
 
-//	@Test
+//	@Test(description = "Verify if Login API is working....")
 	public void loginTest() {
 	    LoginRequest loginRequest = new LoginRequest("string" , "string");
 		AuthService authService = new AuthService();

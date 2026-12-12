@@ -14,15 +14,17 @@ public class LoginRequest {
 	public void setUsername(String username) {
 		this.username = username;                                     
 	}
-	public tring getPassword() {
+	public String getPassword() {
 		return password;
 	}
 	public void setPassword(String password) {
 		this.password = password;
 	}
-	
-	public String getString() {
+	@Override
+	public String toString() {
 		return "LoginRequest [username=" + username + ", password=" + password + "]";
 	}
+	
+	
 
 }
