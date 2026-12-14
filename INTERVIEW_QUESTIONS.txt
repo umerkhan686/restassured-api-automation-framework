@@ -27,10 +27,24 @@ BUCKET 2: RESTASSURED FRAMEWORK & IMPLEMENTATION (6 Questions)
          postRequest(), while AuthService and UserProfileManagementService
          extend BaseService to handle their own endpoints—so if anything
          changes, we update it in one place.
-[ ] 9. How do you handle Serialization and Deserialization in RestAssured (POJOs +
+[x] 9. How do you handle Serialization and Deserialization in RestAssured (POJOs +
        Jackson Databind vs raw JSON/HashMap), and why use the Builder Pattern?
-[ ] 10. How do you implement API Chaining (extracting dynamic JWT tokens/IDs via
+    Ans: We use POJOs (LoginRequest, LoginResponse) with Jackson Databind instead
+         of raw JSON strings or HashMap for compile-time type safety and easy
+         maintenance. Jackson handles serialization (POJO to JSON) on requests
+         and deserialization (response.as(LoginResponse.class)) on responses.
+         For larger payloads like SignUpRequest, we use the Builder Pattern so
+         fields can be chained cleanly in any order without constructor
+         confusion.
+[x] 10. How do you implement API Chaining (extracting dynamic JWT tokens/IDs via
         response.as(LoginResponse.class) and passing them to getProfile/updateProfile)?
+    Ans: In GetProfileInfoTest, we first call AuthService.login() with
+         LoginRequest and deserialize the response via
+         response.as(LoginResponse.class) to extract the dynamic JWT token using
+         loginResponse.getToken(). We then pass that token to
+         UserProfileManagementService.getProfile(token), where
+         BaseService.setAuthToken() attaches Authorization: Bearer <token> and
+         returns the profile response.
 [ ] 11. How do you log API requests and responses cleanly without cluttering every
         test (LoggingFilter implementing Filter + Log4j2 in a static block)?
 [ ] 12. What happens if RequestSpecification is declared static during parallel
