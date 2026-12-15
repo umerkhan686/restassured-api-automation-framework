@@ -6,6 +6,7 @@ import com.api.base.AuthService;
 import com.api.base.UserProfileManagementService;
 import com.api.models.request.LoginRequest;
 import com.api.models.response.LoginResponse;
+import com.api.models.response.UserProfileResponse;
 
 import io.restassured.response.Response;
 
@@ -19,6 +20,9 @@ public class GetProfileInfoTest {
 		
 		UserProfileManagementService userProfileManagementService = new UserProfileManagementService();
 		response = userProfileManagementService.getProfile(loginResponse.getToken());
-		System.out.println(response.asPrettyString());
+		UserProfileResponse userProfileResponse = response.as(UserProfileResponse.class);
+//		UserProfileResponse userProfileResponse = new UserProfileResponse();
+		System.out.println(userProfileResponse.getUsername());
+		
 	}
 }

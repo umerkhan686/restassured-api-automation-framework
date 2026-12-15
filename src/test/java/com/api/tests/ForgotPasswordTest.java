@@ -14,7 +14,7 @@ public class ForgotPasswordTest {
 	
 	public void forgotPassword() {
 		AuthService authService = new AuthService();
-		Response response = authService.forgotPassword("testautomationacademy33@gmail.com");
+		Response response = authService.forgotPassword("umerk1702@gmail.com");
 		System.out.println(response.asPrettyString());
 		System.out.println(response.getStatusCode());
 	}

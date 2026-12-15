@@ -32,5 +32,9 @@ public class BaseService {  // wrapper for REst Assured
 	protected Response postRequest(Object payload, String endpoint) {
 		 return requestSpecification.contentType(ContentType.JSON).body(payload).post(endpoint);
 	}
+	
+	protected Response puttRequest(Object payload, String endpoint) {
+		 return requestSpecification.contentType(ContentType.JSON).body(payload).put(endpoint);
+	}
 
 }
