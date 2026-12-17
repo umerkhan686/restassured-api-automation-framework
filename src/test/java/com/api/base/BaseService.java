@@ -1,5 +1,6 @@
 package com.api.base;
 
+import com.api.filters.LoggingFilter;
 import com.api.models.request.LoginRequest;
 
 import io.restassured.RestAssured;
@@ -14,6 +15,11 @@ public class BaseService {  // wrapper for REst Assured
 	
 	private static final String Base_URL = "http://64.227.160.186:8080";
 	private RequestSpecification requestSpecification;
+	
+	// Poori framework mein ek baar LoggingFilter attach ho jayega
+	static {
+		RestAssured.filters(new LoggingFilter());
+	}
 	
 	public BaseService(){
 		requestSpecification = RestAssured.given().baseUri(Base_URL);

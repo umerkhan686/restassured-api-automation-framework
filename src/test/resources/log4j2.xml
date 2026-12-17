@@ -1,0 +1,28 @@
+<Configuration status="WARN">
+
+	<!-- Appenders = Logs kahan-kahan dikhne/save hone chahiye -->
+	<Appenders>
+
+		<!-- 1. Eclipse Console par logs print karega -->
+		<Console name="Console" target="SYSTEM_OUT">
+			<!-- Format: Time [Thread] LEVEL ClassName - Message -->
+			<PatternLayout pattern="%d{HH:mm:ss} [%t] %-5level %logger{36} - %msg%n"/>
+		</Console>
+
+		<!-- 2. Project ke andar logs/test.log file mein save karega -->
+		<File name="File" fileName="logs/test.log">
+			<PatternLayout pattern="%d{HH:mm:ss} [%t] %-5level %logger{36} - %msg%n"/>
+		</File>
+
+	</Appenders>
+
+	<!-- Loggers = Kis level ke logs capture karne hain (INFO, WARN, ERROR) -->
+	<Loggers>
+		<Root level="info">
+			<!-- Dono jagah (Console + File) logs bhejo -->
+			<AppenderRef ref="Console"/>
+			<AppenderRef ref="File"/>
+		</Root>
+	</Loggers>
+
+</Configuration>

@@ -6,6 +6,23 @@
 	<artifactId>APITestingFramework</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
+<build>
+		<plugins>
+			<!-- Maven Surefire Plugin: CLI se TestNG suite.xml chalane ke liye -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.2.5</version>
+				<configuration>
+					<!-- -Dsuite=suite pass karne par suite.xml chalega -->
+					<suiteXmlFiles>
+						<suiteXmlFile>${suite}.xml</suiteXmlFile>
+					</suiteXmlFiles>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
 	<dependencies>
 		<!-- 1. RestAssured (API Automation Core) -->
 		<dependency>
@@ -21,6 +38,19 @@
 			<artifactId>testng</artifactId>
 			<version>7.10.2</version>
 			<scope>test</scope>
+		</dependency>
+		
+				<!-- Log4j2 API & Core (Logging) -->
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-api</artifactId>
+			<version>2.23.1</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+			<version>2.23.1</version>
 		</dependency>
 
 		<!-- 1. Jackson Databind (ObjectMapper, POJO Serialization &
