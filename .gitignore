@@ -20,3 +20,7 @@ logs/
 # OS files
 Thumbs.db
 .DS_Store
+
+INTERVIEW_QUESTIONS.txt
+CONTEXT.md
+STUDY_NOTES.md
