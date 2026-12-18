@@ -6,7 +6,8 @@ on:
   pull_request:
     branches: [ "main" ]
   schedule:
-    - cron: '00 7 * * *'   # 12:25 PM IST daily
+    - cron: '10 7 * * *' 
+    
   workflow_dispatch:
 
 jobs:
