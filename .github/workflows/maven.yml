@@ -1,4 +1,3 @@
-
 name: API Testing Framework
 
 on:
@@ -6,10 +5,12 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  schedule:
+    - cron: '00 7 * * *'   # 12:25 PM IST daily
+  workflow_dispatch:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
@@ -22,3 +23,9 @@ jobs:
         cache: maven
     - name: Execute Tests
       run: mvn clean test -Dsuite=suite -X
+    - name: Upload Execution Logs
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: api-test-logs
+        path: logs/
